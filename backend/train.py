@@ -3,9 +3,9 @@ Offline training script for the Intelligent Patient Triage System.
 
 Run once (or whenever you want to retrain):
     cd backend
-    python -m ml.train
+    python train.py
 
-Output: backend/ml/triage_model.pkl
+Output: backend/triage_model.pkl
 The FastAPI app loads this file at startup (lifespan) and never trains in-process.
 """
 from pathlib import Path
@@ -31,7 +31,7 @@ MODEL_PATH = Path(__file__).parent / "triage_model.pkl"
 FEATURES = ["age", "heart_rate", "systolic_bp", "temperature"]
 LABELS = ["Standard", "Urgent", "Critical"]  # increasing severity
 
-# Realistic bounds. Reuse the same ranges in the Pydantic validators (Phase 2)
+# Realistic bounds. Reuse the same ranges in the Pydantic validators (schemas.py)
 # so the API never sends the model values it has never seen.
 BOUNDS = {
     "age": (0, 110),

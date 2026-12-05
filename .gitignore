@@ -22,3 +22,8 @@ backend/triage_model.pkl
 .idea/
 .DS_Store
 Thumbs.db
+
+# Test artifacts
+.coverage
+.pytest_cache/
+htmlcov/

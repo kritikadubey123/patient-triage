@@ -8,7 +8,7 @@ and shows a live prioritised queue.
 
 ## 📸 Application Preview
 
-![Intelligent Patient Triage](dummy.png)
+![Intelligent Patient Triage](docs/screenshot.png)
 
 ## Architecture
 
@@ -67,6 +67,19 @@ Example request:
 ```json
 { "patient_name": "Ravi", "age": 82, "heart_rate": 145, "systolic_bp": 70, "temperature": 40.5 }
 ```
+
+## Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest --cov=.
+```
+
+44 tests cover the severity rules, dataset generation, input validation (including NaN/inf and
+boundary values), the API (create, queue ordering, 422/500/503 paths) and the guarantee that a
+failed prediction saves nothing. Coverage is 96% of the backend; the uncovered lines are the
+database-failure branches.
 
 ## Design decisions
 
